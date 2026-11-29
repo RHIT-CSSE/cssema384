@@ -20,7 +20,7 @@
 <nav class="lab-jump" aria-label="On this page"><a href="#practice">Colab Fundamentals</a><a href="#python-review">Python review</a><a href="#reference">Quick reference</a><a href="#troubleshooting">Troubleshooting</a></nav>
 <section class="lab-panel" aria-label="Lab preparation"><h2>Learning objectives</h2><ul><li>Create, save, and run code and Markdown cells.</li><li>Use Python expressions and import pandas.</li><li>Load a CSV and inspect a DataFrame with head(), shape, columns, and info().</li><li>Review Python’s built-in data types and data structures and practice manipulating them in a Google Colab notebook.</li></ul>
 <h2>Preparation</h2><p>Read DSD 3.1.1–3.1.2 (notebooks and data formats); review DSD 1.1–1.3 (data science and data types). No Python installation is required.</p>
-<p>For the self-paced Python review, read Wes McKinney, <em>Python for Data Analysis</em>, 3rd edition, <a href="https://wesmckinney.com/book/python-builtin">Chapter 3: Built-In Data Structures, Functions, and Files</a>, focusing on section 3.1 and introductory functions in section 3.2.</p>
+<p>For the self-paced Python review, use the <a href="#python-review">selected Chapter 3 topics below</a> from Wes McKinney, <em>Python for Data Analysis</em>, 3rd edition (<a href="https://wesmckinney.com/book/python-builtin">online chapter</a>). You do not need to read the whole chapter.</p>
 </section>
 <details class="lab-card lab-policy"><summary><span class="lab-step">BEFORE YOU CODE</span><span>Independent coding: AI assistance off</span></summary><div class="lab-card-body">
 <p>In Colab, open <strong>Edit &gt; Settings &gt; AI Assistance</strong>. Where available, turn off <strong>Show AI-powered inline completions</strong> and turn on <strong>Hide generative AI features</strong>, then save. Labels vary by account; ask the instructor to verify settings if needed. Do not use AI chat, Generate, or Help me code.</p>
@@ -43,7 +43,16 @@
 <summary><span class="lab-step">REVIEW</span><span>Python Fundamentals Review</span><span class="lab-kind">Self-paced</span></summary>
 <div class="lab-card-body">
 <p>Self-paced review; not for submission.</p>
-<p>Read selected parts of Wes McKinney’s <em>Python for Data Analysis</em>, 3rd edition, <a href="https://wesmckinney.com/book/python-builtin">Chapter 3: Built-In Data Structures, Functions, and Files</a>. Focus on section 3.1 and the introductory examples in section 3.2; other chapter topics are supplementary.</p>
+<p>In <a href="https://wesmckinney.com/book/python-builtin">Chapter 3</a>, focus on these named subsections:</p>
+<ul>
+<li><strong>3.1: Tuple and List:</strong> create a sequence, access items by index, unpack a tuple, and add or remove list items. Under <strong>Slicing</strong>, practice <code>start:stop</code> and omitted endpoints.</li>
+<li><strong>3.1: Dictionary:</strong> create key-value pairs, look up and update values, and iterate over entries.</li>
+<li><strong>3.1: Set:</strong> create a set of distinct values and test membership with <code>in</code>. Set algebra can wait.</li>
+<li><strong>3.1: Built-In Sequence Functions:</strong> focus on <code>enumerate</code> and <code>zip</code> for iteration.</li>
+<li><strong>3.1: List, Set, and Dictionary Comprehensions:</strong> practice a simple list comprehension, then one with a filter. Set/dictionary and nested comprehensions can wait.</li>
+<li><strong>3.2: Functions:</strong> read the opening examples using <code>def</code>, arguments, and <code>return</code>. Stop before <strong>Namespaces, Scope, and Local Functions</strong>.</li>
+</ul>
+<p>Leave the remaining function topics, generators, exception handling, and <strong>3.3: Files and the Operating System</strong> for later reference.</p>
 <ol>
 <li>Create a <strong>separate blank Colab notebook</strong> for this review.</li>
 <li>Add headings for tuples, lists, dictionaries, sets, indexing and slicing, comprehensions, and iteration and basic functions.</li>
