@@ -16,17 +16,32 @@
 <a id="resources_link" href="../resources.html">Resources</a>
 <div style="clear:both;"></div></div>
 <main id="content" class="lab-layout">
-<header class="lab-intro"><p class="lab-eyebrow">WEEK 01</p><h1>Lab 02: Data Acquisition and Cleaning</h1><p><strong>Individual · 20 points</strong></p><div class="lab-skills" aria-label="Skills"><span class="lab-badge">Data cleaning</span> <span class="lab-badge">pandas</span> <span class="lab-badge">Normalization</span> <span class="lab-badge">CSV workflows</span></div></header>
-<nav class="lab-jump" aria-label="On this page"><a href="#preparation">Preparation</a><a href="#overview">Overview</a><a href="#submission">Submission</a></nav>
-<section id="preparation" class="lab-panel"><h2>Preparation</h2><p>Complete Lab 01 and review Week 1 lectures. Read DSD 1.1–1.3, 3.1.1–3.1.2, 3.2, 3.3.1–3.3.3, and 4.3.</p><p>Follow the independent-coding and AI-assistance instructions in the notebook.</p></section>
-<section id="overview" aria-labelledby="overview-title"><h2 id="overview-title">Lab 02 Overview</h2>
-<details class="lab-card" id="start" open><summary><span>Open and complete Lab02</span><span class="lab-kind">Gradescope submission</span></summary><div class="lab-card-body">
+<header class="lab-intro"><p class="lab-eyebrow">WEEK 01</p><h1>Lab 02: Data Acquisition and Cleaning</h1><div class="lab-contents"><p><strong>Content</strong></p><ul><li><a href="#practice">Lab02 Practice</a> (self-paced; not for submission)</li><li><a href="#overview">Lab02 Submission</a> (individual · 20 points)</li></ul></div><div class="lab-skills" aria-label="Skills"><span class="lab-badge">Data cleaning</span> <span class="lab-badge">pandas</span> <span class="lab-badge">Normalization</span> <span class="lab-badge">CSV workflows</span></div></header>
+<nav class="lab-jump" aria-label="On this page"><a href="#preparation">Preparation</a><a href="#practice">Lab02 Practice</a><a href="#overview">Lab02 Submission</a></nav>
+<section id="preparation" class="lab-panel"><h2>Preparation</h2><p>Complete Lab 01 and review Week 1 lectures. Read DSD 1.1–1.3, 3.1.1–3.1.2, 3.2, 3.3.1–3.3.3, and 4.3.</p><p>For self-paced pandas practice, use selected sections of Wes McKinney’s <em>Python for Data Analysis</em>, 3rd edition, <a href="https://wesmckinney.com/book/pandas-basics">Chapter 5: Getting Started with pandas</a>. Follow the independent-coding and AI-assistance instructions in the submission notebook.</p></section>
+<section id="practice" aria-labelledby="practice-title"><h2 id="practice-title">Lab02 Practice</h2>
+<details class="lab-card" id="pandas-review" open>
+<summary><span>Pandas Fundamentals</span><span class="lab-kind">Self-paced</span></summary>
+<div class="lab-card-body">
+<p>Self-paced practice; not for submission.</p>
+<p>Read selected parts of Wes McKinney’s <em>Python for Data Analysis</em>, 3rd edition, <a href="https://wesmckinney.com/book/pandas-basics">Chapter 5: Getting Started with pandas</a>. Focus on Series and DataFrames in section 5.1; selecting, filtering, and sorting data in section 5.2; and introductory summaries in section 5.3. Other chapter topics are supplementary.</p>
+<ol>
+<li>Create a <strong>separate blank Colab notebook</strong> for this practice.</li>
+<li>Add headings for Series and DataFrames, selecting columns and rows, filtering, creating or updating a column, sorting, and summary statistics.</li>
+<li>For each topic, read the explanation, choose a short example from Chapter 5, and reproduce and run it in your own code cell.</li>
+<li>Change a value, selected column, condition, or operation. Predict the result, rerun the cell, and add a short text note explaining what changed.</li>
+</ol>
+<p>Keep your notebook as a personal reference. Use the <a href="https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf">pandas cheat sheet (PDF)</a> to look up commands; it is a reference, not an additional reading assignment.</p>
+</div></details></section>
+<section id="overview" aria-labelledby="overview-title"><h2 id="overview-title">Lab02 Submission</h2>
+<details class="lab-card" id="start" open><summary><span>Data Acquisition and Cleaning</span><span class="lab-kind">Gradescope submission</span></summary><div class="lab-card-body">
 <p><a href="https://colab.research.google.com/github/RHIT-CSSE/cssema384/blob/main/labs/week01/lab02.ipynb">Open in Colab</a> · <a href="./week01/lab02.ipynb" download>Download notebook</a> · <a href="./week01/week01-campus-bike-trips.csv" download>Dataset (CSV)</a></p>
 <p>Choose <strong>File &gt; Save a copy in Drive</strong> and work in your own copy. Connect and follow the notebook instructions.</p>
-<ul><li><strong>Inspect (3 points):</strong> identify the table’s contents and feature roles.</li><li><strong>Diagnose (4 points):</strong> identify missing values, duplicates, invalid measurements, and inconsistent labels.</li><li><strong>Clean (5 points):</strong> apply the stated policy to a copy without imputation.</li><li><strong>Scale (4 points):</strong> compare min-max normalization and z-score standardization.</li><li><strong>Validate and save (4 points):</strong> check, export, and reload the results.</li></ul>
+<p>Follow Lecture02’s workflow to answer: <strong>Which departure station should the campus bike team investigate first for longer recorded trips?</strong></p>
+<ul><li><strong>Acquire (1 point):</strong> load and understand the supplied source.</li><li><strong>Inspect (5 points):</strong> identify types and data-quality issues.</li><li><strong>Prepare (5 points):</strong> clean a copy using the stated rules.</li><li><strong>Transform (4 points):</strong> compare min-max normalization and z-scores.</li><li><strong>Summarize (2 points):</strong> compare station counts and mean durations; interpret the provided graph and recommend a follow-up.</li><li><strong>Validate (3 points):</strong> check, export, reload, and compare results.</li></ul>
 <p id="hints">Detailed instructions, examples, troubleshooting, and Responses A, B, and C are in the notebook.</p>
 </div></details></section>
-<section id="submission" class="lab-panel"><h2>Submission</h2>
+<section id="submission" class="lab-panel"><h2>Submit Lab02</h2>
 <p>The grade includes 17 automatic code points and 3 points for instructor review of the written responses.</p>
 <ol><li>Save your notebook, restart the session, and run all cells. Correct errors and complete Responses A, B, and C in the notebook.</li><li>Save again, then choose <strong>File &gt; Download &gt; Download .ipynb</strong>.</li><li>Upload the downloaded notebook to <strong>Gradescope &gt; Lab02</strong>. Include code, outputs, and written responses in this one file.</li></ol>
 </section>
