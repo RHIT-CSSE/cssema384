@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 03: Data Preprocessing | CSSE 384</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../syllabus_files/schedule.css">
+<link rel="stylesheet" href="../syllabus_files/screen.css">
+<link rel="stylesheet" href="./lab.css">
+</head><body class="lab-page">
+<div id="header">
+<a id="index_link" href="../index.html">CSSE 384</a>
+<a id="syllabus_link" href="../syllabus.html">Syllabus</a>
+<a id="schedule_link" href="../schedule.html">Schedule</a>
+<a id="worksheet_link" href="../worksheets.html">Worksheets</a>
+<a id="lab_link" href="../labs.html">Labs</a>
+<a id="resources_link" href="../resources.html">Resources</a>
+<div style="clear:both;"></div></div>
+<main id="content" class="lab-layout">
+<header class="lab-intro"><p class="lab-eyebrow">WEEK 02</p><h1>Lab 03: Data Preprocessing</h1>
+<div class="lab-contents"><p><strong>Content</strong></p><ul><li><a href="#practice">Lab03 Practice</a> (self-paced)</li><li><a href="#overview">Lab03 Submission</a> (individual)</li></ul></div>
+<div class="lab-skills" aria-label="Skills"><span class="lab-badge">Missing data</span> <span class="lab-badge">pandas</span> <span class="lab-badge">Outliers</span></div></header>
+<nav class="lab-jump" aria-label="On this page"><a href="#preparation">Preparation</a><a href="#practice">Lab03 Practice</a><a href="#overview">Lab03 Submission</a><a href="#submission">Submit</a></nav>
+<!-- <section id="preparation" class="lab-panel"><h2>Preparation</h2><p>Complete Labs 01 and 02. Review the Week 2 data-quality lecture and Worksheet03. Read DSD 3.3.4 and review 3.3.1–3.3.3, as listed in the schedule.</p></section> -->
+<section id="practice" aria-labelledby="practice-title"><h2 id="practice-title">Lab03 Practice</h2>
+<details class="lab-card" open><summary><span>Missing data and plots</span><span class="lab-kind">Self-paced</span></summary><div class="lab-card-body">
+<p>Use selected parts of Wes McKinney’s <em>Python for Data Analysis</em>, 3rd edition:</p>
+<ul><li><a href="https://wesmckinney.com/book/data-cleaning#handling-missing-data">7.1: Handling Missing Data</a>: <code>isna()</code>, filtering with <code>dropna()</code>, and filling with <code>fillna()</code>.</li>
+<li><a href="https://wesmckinney.com/book/data-cleaning#data-transformation">7.2: Data Transformation</a>: “Replacing Values” and “Detecting and Filtering Outliers.” Focus on missing-value markers and Boolean conditions. Other transformations are optional.</li>
+<!-- <li><a href="https://wesmckinney.com/book/plotting-and-visualization#plotting-with-pandas-and-seaborn">9.2: Plotting with pandas and seaborn</a>: “Bar Plots.” Focus on plotting a Series and labeling its axes. Seaborn is not needed.</li>-->
+</ul>
+<!-- <p>In an existing personal notebook or scratch cells, run one short example for each topic. Change a value or condition, predict the result, and rerun. Use <code>float("nan")</code> or <code>np.nan</code> for a missing numeric value. Do not create or submit a separate practice notebook.</p> -->
+</div></details></section>
+<section id="overview" aria-labelledby="overview-title"><h2 id="overview-title">Lab03 Submission</h2>
+<details class="lab-card" open><summary><span>Prepare the research team’s sample records</span><span class="lab-kind">Gradescope submission</span></summary><div class="lab-card-body">
+<p><a href="https://colab.research.google.com/github/RHIT-CSSE/cssema384/blob/main/labs/week2/lab03.ipynb">Open in Colab</a> · <a href="./week2/lab03.ipynb" download>Download notebook</a> · <a href="./week2/week02-breast-cancer.csv" download>Dataset (CSV)</a> · <a href="./week2/week02-breast-cancer-dictionary.md">Data dictionary</a></p>
+<p>Save a Drive copy, connect, and upload the CSV using Colab’s Files panel. Follow the notebook to compare deletion and median imputation, then inspect possible outliers in historical breast-cell sample records.</p>
+<ul><li>Count and plot missing values.</li><li>Compare deletion with median imputation.</li><li>Use a boxplot and the IQR rule to flag samples for review.</li></ul>
+<!-- <p id="hints">Examples, checks, and one ungraded explanation are in the notebook. Coding results will be graded automatically; the explanation will not be manually graded. Follow its independent-coding policy: AI assistance off; readings, examples, documentation, and instructor help are allowed.</p> -->
+</div></details></section>
+<section id="submission" class="lab-panel"><h2>Submit Lab03</h2><ol><li>Complete the code and the ungraded explanation. Save, restart the runtime, upload the CSV again if needed, and run all cells in order.</li><li>Save again. Choose <strong>File &gt; Download &gt; Download .ipynb</strong>.</li><li>Upload the notebook to <strong>Gradescope &gt; Lab03</strong>. Include your code, outputs, and the ungraded explanation in this one file.</li></ol></section>
+<p class="lab-footer"><a href="#content">Back to top</a> · <a href="../labs.html">All labs</a></p>
+</main></body></html>
