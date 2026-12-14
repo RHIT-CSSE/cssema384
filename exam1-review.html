@@ -39,8 +39,9 @@ details {margin-top:.6rem}
 
 <main id="content">
 <h1>Exam 1 Review</h1>
-<p class="info"><strong>Friday, December 18, 2026</strong> · 50 minutes · In class · No resources allowed</p>
-<p>Review the Week 1–3 slides, Worksheets 01–06 and Reading Quizzes 01–06. The exam is conceptual. Labs and coding are excluded.</p>
+<p class="info"><strong>Friday, December 18, 2026</strong> · 50 minutes · In class · Standalone calculator optional</p>
+<p>Review the Week 1–3 slides, Worksheets 01–06 and Reading Quizzes 01–06. Expect conceptual questions and short calculations. Labs and coding are excluded.</p>
+<p>You may use a standalone calculator. No notes, phones or other resources are allowed.</p>
 <p><strong><a href="./exam1-study-guide.pdf" style="color:#333">Exam 1 Summary Study Guide (PDF, 2 pages)</a></strong><br>Review key terms, formulas and charts before the exam. The guide is not allowed during the exam.</p>
 <h2>Topics to review</h2>
 <div class="topics">
@@ -98,6 +99,36 @@ details {margin-top:.6rem}
 <p>A bike rental system stops recording trip duration whenever a ride exceeds 60 minutes. An analyst deletes all rides with missing durations.</p>
 <p>Which missing-data mechanism fits this scenario? How would deletion affect the estimated mean ride duration?</p>
 <details><summary>Show answer</summary><p><strong>MNAR.</strong> The chance of a missing duration depends on the duration itself. Deleting the longest rides makes the estimated mean too low.</p></details>
+</section>
+<h2>Calculation practice</h2>
+<p>Try each problem before opening the worked solution. You can leave answers as fractions.</p>
+<section>
+<h3>1. Print times and outliers</h3>
+<p>Seven print jobs took <strong>4, 6, 8, 10, 11, 12 and 23 minutes</strong>. To find the quartiles, exclude the overall median and take the median of each half.</p>
+<ol type="a">
+<li>Find Q₁, Q₃ and the interquartile range (IQR).</li>
+<li>Calculate the lower and upper cutoffs using the 1.5 × IQR rule. Which jobs, if any, are potential outliers?</li>
+<li>Using all seven times, find the median and the median absolute deviation (MAD).</li>
+</ol>
+<details>
+<summary>Show worked solution for print times</summary>
+<p><strong>a.</strong> The middle time is 10. The lower half (4, 6, 8) gives Q₁ = 6, and the upper half (11, 12, 23) gives Q₃ = 12. The IQR is 12 − 6 = <strong>6 minutes</strong>.</p>
+<p><strong>b.</strong> The lower cutoff is 6 − 1.5 × 6 = <strong>−3 minutes</strong>. The upper cutoff is 12 + 1.5 × 6 = <strong>21 minutes</strong>. Only the <strong>23-minute job</strong> falls outside these cutoffs.</p>
+<p><strong>c.</strong> The median is <strong>10 minutes</strong>. The absolute deviations from 10 are 6, 4, 2, 0, 1, 2 and 13. In order, they are 0, 1, 2, <strong>2</strong>, 4, 6 and 13. The middle value gives a <strong>MAD of 2 minutes</strong>.</p>
+</details>
+</section>
+<section>
+<h3>2. Scaling a test score</h3>
+<p>A class scored between 20 and 100 points on a test. The mean was 50 points and the standard deviation was 10 points. A student earned <strong>40 points</strong>.</p>
+<ol type="a">
+<li>Calculate the student’s z-score. What does its sign tell you?</li>
+<li>Use min–max normalization to scale the score to [0, 1]. Where does it fall within the observed range?</li>
+</ol>
+<details>
+<summary>Show worked solution for the test score</summary>
+<p><strong>a.</strong> Subtract the mean and divide by the standard deviation. The z-score is (40 − 50) / 10 = <strong>−1</strong>. The score is one standard deviation below the mean.</p>
+<p><strong>b.</strong> Subtract the minimum and divide by the range. The scaled score is (40 − 20) / (100 − 20) = 20/80 = <strong>0.25</strong>. The score is one quarter of the way from the lowest score to the highest.</p>
+</details>
 </section>
 </main>
 </body>
