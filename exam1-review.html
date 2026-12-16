@@ -20,6 +20,9 @@ ul,ol {padding-left:1.5rem}
 .topics h3 {margin-top:.75em}
 summary {cursor:pointer;color:#444;font-weight:bold}
 details {margin-top:.6rem}
+details[open] {background:#f5f5f5;padding:.6rem 1rem;border-radius:6px}
+code {font-size:.94em;overflow-wrap:anywhere}
+#content a {color:#333}
 @media(max-width:700px){.topics{grid-template-columns:1fr}#header a{padding:.7rem}#content{padding:1.5rem 1rem}}
 @media print {#header{display:none}body{font-size:10pt}#content{padding:0}section{break-inside:avoid}}
 </style>
@@ -39,9 +42,10 @@ details {margin-top:.6rem}
 
 <main id="content">
 <h1>Exam 1 Review</h1>
-<p class="info"><strong>Friday, December 18, 2026</strong> · 50 minutes · In class · Standalone calculator optional</p>
-<p>Review the Week 1–3 slides, Worksheets 01–06 and Reading Quizzes 01–06. Expect conceptual questions and short calculations. Labs and coding are excluded.</p>
-<p>You may use a standalone calculator. No notes, phones or other resources are allowed.</p>
+<p class="info"><strong>Friday, December 18, 2026</strong> · 50 minutes · In class<br>
+<strong>No notes, calculators, or other resources are allowed.</strong></p>
+<p>Review the Week 1–3 slides, Worksheets 01–06 and Reading Quizzes 01–06. Expect conceptual questions, chart interpretation and short calculations by hand.</p>
+<p><strong>Reading Pandas statements.</strong> Be ready to read and interpret short Pandas statements like those you used for data cleaning and exploratory data analysis (EDA) in <a href="./labs/lab02.html">Lab 02</a>, <a href="./labs/lab03.html">Lab 03</a> and <a href="./labs/lab04.html">Lab 04</a>. You may be asked to predict an output or fill in column names in a provided statement. You won’t need to write a program from scratch or reproduce a lab.</p>
 <p><strong><a href="./exam1-study-guide.pdf" style="color:#333">Exam 1 Summary Study Guide (PDF, 2 pages)</a></strong><br>Review key terms, formulas and charts before the exam. The guide is not allowed during the exam.</p>
 <h2>Topics to review</h2>
 <div class="topics">
@@ -97,37 +101,69 @@ details {margin-top:.6rem}
 <section>
 <h3>2. Scenario</h3>
 <p>A bike rental system stops recording trip duration whenever a ride exceeds 60 minutes. An analyst deletes all rides with missing durations.</p>
-<p>Which missing-data mechanism fits this scenario? How would deletion affect the estimated mean ride duration?</p>
+<p>Which type of missing data best fits this scenario? How would deletion affect the estimated mean ride duration?</p>
 <details><summary>Show answer</summary><p><strong>MNAR.</strong> The chance of a missing duration depends on the duration itself. Deleting the longest rides makes the estimated mean too low.</p></details>
 </section>
-<h2>Calculation practice</h2>
-<p>Try each problem before opening the worked solution. You can leave answers as fractions.</p>
 <section>
-<h3>1. Print times and outliers</h3>
-<p>Seven print jobs took <strong>4, 6, 8, 10, 11, 12 and 23 minutes</strong>. To find the quartiles, exclude the overall median and take the median of each half.</p>
-<ol type="a">
-<li>Find Q₁, Q₃ and the interquartile range (IQR).</li>
-<li>Calculate the lower and upper cutoffs using the 1.5 × IQR rule. Which jobs, if any, are potential outliers?</li>
-<li>Using all seven times, find the median and the median absolute deviation (MAD).</li>
-</ol>
-<details>
-<summary>Show worked solution for print times</summary>
-<p><strong>a.</strong> The middle time is 10. The lower half (4, 6, 8) gives Q₁ = 6, and the upper half (11, 12, 23) gives Q₃ = 12. The IQR is 12 − 6 = <strong>6 minutes</strong>.</p>
-<p><strong>b.</strong> The lower cutoff is 6 − 1.5 × 6 = <strong>−3 minutes</strong>. The upper cutoff is 12 + 1.5 × 6 = <strong>21 minutes</strong>. Only the <strong>23-minute job</strong> falls outside these cutoffs.</p>
-<p><strong>c.</strong> The median is <strong>10 minutes</strong>. The absolute deviations from 10 are 6, 4, 2, 0, 1, 2 and 13. In order, they are 0, 1, 2, <strong>2</strong>, 4, 6 and 13. The middle value gives a <strong>MAD of 2 minutes</strong>.</p>
+<h3>3. Reading a Pandas statement</h3>
+<p>In a data frame called <code>orders</code>, the <code>price</code> column has two missing values and the <code>quantity</code> column has one. One order is missing both values. All other columns are complete.</p>
+<p>What does <code>orders.isna().sum().sum()</code> return? Does it count cells or rows?</p>
+<details><summary>Show answer</summary>
+<p><strong>3 missing cells.</strong> The first <code>sum()</code> counts missing cells in each column. The second adds those counts. Only two rows have missing data, because one row contributes two missing cells.</p>
+</details>
+</section>
+<h2>Calculation practice</h2>
+<p>Work by hand using the formulas you remember. Show your setup, then open each answer to check your work. Fractions are fine.</p>
+<section>
+<h3>1. IQR and outliers</h3>
+<p>Seven print jobs took <strong>4, 6, 8, 10, 11, 12 and 23 minutes</strong>. Find Q₁, Q₃ and the interquartile range (IQR). Exclude the overall median when forming the two halves.</p>
+<details><summary>Show IQR calculation</summary>
+<p>The median is 10. The lower half (4, 6, 8) gives Q₁ = 6. The upper half (11, 12, 23) gives Q₃ = 12.</p>
+<p>IQR = Q₃ − Q₁ = 12 − 6 = <strong>6 minutes</strong>.</p>
+</details>
+<p>Calculate both outlier cutoffs. Which print jobs would you flag?</p>
+<details><summary>Show cutoffs and potential outliers</summary>
+<p>Lower cutoff = Q₁ − 1.5 × IQR = 6 − 1.5 × 6 = <strong>−3 minutes</strong>.</p>
+<p>Upper cutoff = Q₃ + 1.5 × IQR = 12 + 1.5 × 6 = <strong>21 minutes</strong>.</p>
+<p>Only the <strong>23-minute job</strong> falls outside the cutoffs. A job lasting exactly 21 minutes would fall on the cutoff and would stay unflagged.</p>
 </details>
 </section>
 <section>
-<h3>2. Scaling a test score</h3>
-<p>A class scored between 20 and 100 points on a test. The mean was 50 points and the standard deviation was 10 points. A student earned <strong>40 points</strong>.</p>
+<h3>2. Median absolute deviation (MAD)</h3>
+<p>Using all seven print times, calculate the median absolute deviation from the median.</p>
+<details><summary>Show MAD calculation</summary>
+<p>The median is 10 minutes. The absolute deviations from 10 are 6, 4, 2, 0, 1, 2 and 13.</p>
+<p>In order, the deviations are 0, 1, 2, <strong>2</strong>, 4, 6 and 13. The middle value gives a <strong>MAD of 2 minutes</strong>.</p>
+</details>
+</section>
+<section>
+<h3>3. Z-score</h3>
+<p>A student scored <strong>40 points</strong> on a test. The class mean was 50 points and the standard deviation was 10 points. Calculate the z-score and explain its sign.</p>
+<details><summary>Show z-score calculation</summary>
+<p>z = (score − mean) / standard deviation = (40 − 50) / 10 = <strong>−1</strong>.</p>
+<p>The score is one standard deviation below the mean.</p>
+</details>
+</section>
+<section>
+<h3>4. Min–max normalization</h3>
+<p>The lowest score on that test was 20 and the highest was 100. Calculate the min–max value for <strong>40 points</strong>. Where does this score fall in the observed range?</p>
+<details><summary>Show min–max calculation</summary>
+<p>Scaled value = (score − minimum) / (maximum − minimum) = (40 − 20) / (100 − 20) = 20/80 = <strong>1/4 or 0.25</strong>.</p>
+<p>The score is one quarter of the way from the lowest score to the highest.</p>
+</details>
+</section>
+<section>
+<h3>5. Try all three calculations</h3>
+<p>Seven orders took <strong>3, 5, 5, 6, 6, 8 and 9 minutes</strong>. The mean was 6 minutes and the sample standard deviation was 2 minutes.</p>
 <ol type="a">
-<li>Calculate the student’s z-score. What does its sign tell you?</li>
-<li>Use min–max normalization to scale the score to [0, 1]. Where does it fall within the observed range?</li>
+<li>Find the IQR using the same quartile convention as in problem 1.</li>
+<li>Calculate the z-score for an 8-minute order.</li>
+<li>Calculate the min–max value for that same order.</li>
 </ol>
-<details>
-<summary>Show worked solution for the test score</summary>
-<p><strong>a.</strong> Subtract the mean and divide by the standard deviation. The z-score is (40 − 50) / 10 = <strong>−1</strong>. The score is one standard deviation below the mean.</p>
-<p><strong>b.</strong> Subtract the minimum and divide by the range. The scaled score is (40 − 20) / (100 − 20) = 20/80 = <strong>0.25</strong>. The score is one quarter of the way from the lowest score to the highest.</p>
+<details><summary>Show all three calculations</summary>
+<p><strong>a.</strong> The two halves are (3, 5, 5) and (6, 8, 9). IQR = 8 − 5 = <strong>3 minutes</strong>.</p>
+<p><strong>b.</strong> z = (8 − 6) / 2 = <strong>1</strong>.</p>
+<p><strong>c.</strong> Min–max value = (8 − 3) / (9 − 3) = <strong>5/6</strong>.</p>
 </details>
 </section>
 </main>
